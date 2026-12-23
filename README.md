@@ -1,6 +1,6 @@
 # Atlas
 
-Un mapa de tu código para Claude Code. Claude deja de leer archivos enteros para ubicarse: pregunta dónde está algo, quién lo usa y qué se rompe si cambia, y recibe la respuesta en pocas líneas.
+Un mapa de tu código para Claude, en el chat o en Claude Code. Claude deja de leer archivos enteros para ubicarse: pregunta dónde está algo, quién lo usa y qué se rompe si cambia, y recibe la respuesta en pocas líneas.
 
 ![Mapa de Excalidraw hecho con Atlas](media/grafo-excalidraw.png)
 
@@ -9,29 +9,37 @@ Un mapa de tu código para Claude Code. Claude deja de leer archivos enteros par
 - **Se actualiza solo.** Relee únicamente los archivos que cambiaron, vengan de Claude, del editor o de git.
 - **No gasta tokens en mantenerse.** El mapa lo calcula tu PC, sin IA.
 - **No manda tu código a ningún lado.** No usa internet; Claude solo ve las respuestas que pide.
-- **No ensucia el repo.** El índice vive dentro de `.git`.
+- **No ensucia tu proyecto.** El índice vive dentro de `.git`, o en la carpeta temporal si no usás Git.
 
-## Instalar
+## Instalar en Claude (el chat normal)
 
-La forma fácil: pegale esto a Claude Code.
+Solo hace falta la [app de escritorio de Claude](https://claude.com/download), en Windows o Mac. No hay que instalar Node ni nada más. En la página web o el celular solos no funciona, porque el código está en tu computadora.
+
+1. Bajá [**atlas.mcpb**](https://github.com/macogonza24-cloud/atlas-mapa-codigo/releases/latest/download/atlas.mcpb).
+2. Doble clic en el archivo y tocá **Instalar**. Si no se abre: en Claude, Configuración → App de escritorio → Extensiones (Administrar) → Configuración avanzada → Instalar extensión, y elegí el archivo.
+3. Elegí la carpeta que contiene tus proyectos.
+4. Abrí un chat y probá: *«Con Atlas, dame un panorama del proyecto NOMBRE»*, con el nombre de la carpeta de tu proyecto.
+
+La primera vez Claude pide permiso para cada herramienta: podés elegir «permitir siempre». Atlas lee el código pero nunca lo modifica.
+
+**Para que lo use siempre sin que se lo pidas**, pegá esto en Configuración → Instrucciones para Claude:
 
 ```
-Leé https://raw.githubusercontent.com/macogonza24-cloud/atlas-mapa-codigo/main/INSTALAR.md
-e instalá Atlas siguiendo esos pasos.
+Cuando te pregunte por el código de mis proyectos, usá Atlas (buscar, ver,
+impacto, panorama) antes de pedirme archivos o leerlos enteros. No verifiques
+si está instalado: usalo directo.
 ```
 
-A mano, dentro de Claude Code:
+## Instalar en Claude Code
+
+Solo si usás Claude Code, que es la herramienta de programación. Hace falta [Node](https://nodejs.org) 20 o más.
 
 ```
 /plugin marketplace add macogonza24-cloud/atlas-mapa-codigo
 /plugin install atlas@atlas
 ```
 
-Después, para que no pida permiso cada vez: `/permissions` → Allow → `mcp__plugin_atlas_mapa` → User settings. Atlas lee el código pero nunca lo modifica.
-
-Cerrá y volvé a abrir Claude Code. Desde ahí lo usa por su cuenta, en todos tus repos. Hace falta [Node](https://nodejs.org) 20 o más.
-
-**En los chats de la app de escritorio:** bajá `atlas.mcpb` de [Releases](https://github.com/macogonza24-cloud/atlas-mapa-codigo/releases/latest), doble clic, Instalar y elegí la carpeta donde están tus repos.
+Después: `/permissions` → Allow → `mcp__plugin_atlas_mapa` → User settings, y reiniciar. También podés pedirle que lo instale él: «Leé https://raw.githubusercontent.com/macogonza24-cloud/atlas-mapa-codigo/main/INSTALAR.md y seguí los pasos».
 
 ## Qué le podés preguntar
 
@@ -49,7 +57,7 @@ Cerrá y volvé a abrir Claude Code. Desde ahí lo usa por su cuenta, en todos t
 | `panorama` | Resumen, rutas, tablas, código sin uso, ciclos e imports rotos |
 | `habilidad` | Trae una skill apagada cuando la tarea la necesita |
 
-Si una edición deja un import roto, Claude se entera en el momento.
+En Claude Code, además, si una edición deja un import roto, Claude se entera en el momento.
 
 **Entiende:** TypeScript, JavaScript, React, Expo, Next, HTML con scripts, PHP, Python, Odoo y SQL, incluido el que está escrito dentro del código.
 
@@ -63,11 +71,11 @@ Medido en repos públicos. Los tokens se estiman en caracteres / 4.
 | Entender un archivo largo | 5.113 → 637 tokens | 3.546 → 309 tokens |
 | Saber quién usa una función | 1.589 → 183 tokens | 3.290 → 454 tokens |
 
-**Eso no es el ahorro total.** Buscar y leer código es solo una parte de lo que gasta una sesión; el resto es razonar, escribir y releer la conversación. Lo razonable es esperar entre 5 y 10 % del total, más si trabajás en repos grandes. Es una estimación: depende de cómo uses Claude.
+**Eso no es el ahorro total.** Buscar y leer código es solo una parte de lo que gasta una sesión; el resto es razonar, escribir y releer la conversación. Lo razonable es esperar entre 5 y 10 % del total, más si trabajás en repos grandes. Es una estimación hecha con sesiones de Claude Code; en el chat no está medido, y solo ahorra cuando hablás de código.
 
 **Exactitud:** en Excalidraw, sobre una muestra de 500 símbolos, encontró el 99,9 % de los usos que encuentra el motor de VS Code, y el 99,9 % de los que informó eran correctos.
 
-## Opcional: skills bajo demanda
+## Opcional, solo en Claude Code: skills bajo demanda
 
 Si tenés muchos plugins, sus listas de skills viajan en cada mensaje. Este comando los apaga y Claude trae cada skill solo cuando la tarea la pide:
 
@@ -82,6 +90,10 @@ Para volver todo como estaba: `/atlas:restaurar`.
 - No quites los plugins de tu cuenta de claude.ai: se borran del disco y Atlas no puede traer sus skills.
 
 ## Actualizar y desinstalar
+
+En el chat: bajá el `atlas.mcpb` nuevo y volvé a instalarlo. Para sacarlo, la misma pantalla de Extensiones.
+
+En Claude Code:
 
 ```
 /plugin marketplace update atlas

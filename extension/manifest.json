@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "atlas",
   "display_name": "Atlas",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Mapa del código de tus repos, siempre al día",
   "author": { "name": "Marcos González", "url": "https://github.com/macogonza24-cloud" },
   "license": "MIT",

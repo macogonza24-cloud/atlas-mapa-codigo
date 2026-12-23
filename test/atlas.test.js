@@ -61,3 +61,7 @@ test('alias #, imports de package.json y exportaciones desarmadas', async () => 
   const { G, V } = await armar(repo({ 'package.json': '{"name":"r","imports":{"#int/*":"./src/int/*.ts"}}', 'tsconfig.json': '{"compilerOptions":{"paths":{"#/*":["./src/*"],"raro":["./tipos/raro.d.ts"]}}}', 'src/a.ts': "import { css } from '#/estilos';\nimport { z } from '#int/z';\nimport 'raro';\nexport const x = css(z);\n", 'src/estilos.ts': 'export const { css, flush: [vaciar] } = crear();\n', 'src/int/z.ts': 'export const z = 1;\n' }));
   assert.deepEqual(G.rotos, []); for (const n of ['css', 'z']) { const [u] = V.ubicar(n); assert.deepEqual(G.entrantes(u.f, u.s).map((a) => a.f + ':' + a.l), ['src/a.ts:4']); } assert.equal(V.ubicar('vaciar').length, 1);
 });
+test('carpeta sin Git, por nombre', async () => {
+  const { ubicarRepo, abrir } = require('../lib/atlas'), t = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sg-'))); pon(t, 'Mi Proyecto/a.js', 'export function hola() {}\n'); process.env.ATLAS_CARPETAS = t;
+  const d = ubicarRepo('mi proyecto', path.parse(t).root); assert.equal(d, path.join(t, 'Mi Proyecto')); const { V } = await abrir(d); assert.match(V.ver('hola'), /a\.js:1/);
+});
