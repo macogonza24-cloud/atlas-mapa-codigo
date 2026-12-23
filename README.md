@@ -13,22 +13,22 @@ Un mapa de tu código para Claude, en el chat o en Claude Code. Claude deja de l
 
 ## Instalar en Claude (el chat normal)
 
-Solo hace falta la [app de escritorio de Claude](https://claude.com/download), en Windows o Mac. No hay que instalar Node ni nada más. En la página web o el celular solos no funciona, porque el código está en tu computadora.
-
-1. Bajá [**atlas.mcpb**](https://github.com/macogonza24-cloud/atlas-mapa-codigo/releases/latest/download/atlas.mcpb).
-2. Doble clic en el archivo y tocá **Instalar**. Si no se abre: en Claude, Configuración → App de escritorio → Extensiones (Administrar) → Configuración avanzada → Instalar extensión, y elegí el archivo.
-3. Elegí la carpeta que contiene tus proyectos.
-4. Abrí un chat y probá: *«Con Atlas, dame un panorama del proyecto NOMBRE»*, con el nombre de la carpeta de tu proyecto.
-
-La primera vez Claude pide permiso para cada herramienta: podés elegir «permitir siempre». Atlas lee el código pero nunca lo modifica.
-
-**Para que lo use siempre sin que se lo pidas**, pegá esto en Configuración → Instrucciones para Claude:
+En la [app de escritorio de Claude](https://claude.com/download), pegá esto en un chat:
 
 ```
-Cuando te pregunte por el código de mis proyectos, usá Atlas (buscar, ver,
-impacto, panorama) antes de pedirme archivos o leerlos enteros. No verifiques
-si está instalado: usalo directo.
+Quiero instalar Atlas. Descargá este archivo y pasámelo acá:
+https://github.com/macogonza24-cloud/atlas-mapa-codigo/releases/latest/download/atlas.mcpb
+Si no podés descargarlo, dame el enlace. Yo lo abro y toco Instalar.
+Cuando te diga «listo», usá Atlas para mostrarme mis proyectos.
 ```
+
+Abrí el archivo que te pasa, tocá **Instalar** y escribí «listo». Eso es todo: Atlas encuentra tus proyectos solo y Claude lo usa cuando preguntás por código.
+
+- El clic en Instalar lo tenés que dar vos: Claude no puede instalarse extensiones por su cuenta.
+- La primera vez pide permiso para cada herramienta: podés elegir «permitir siempre». Atlas lee el código pero nunca lo modifica.
+- No funciona solo desde la web o el celular, porque el código está en tu computadora.
+- Si el archivo no se abre: Configuración → App de escritorio → Extensiones (Administrar) → Configuración avanzada → Instalar extensión.
+- Si no encuentra un proyecto, pasale la ruta completa de la carpeta.
 
 ## Instalar en Claude Code
 

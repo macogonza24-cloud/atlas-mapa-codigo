@@ -2,18 +2,53 @@
   "manifest_version": "0.3",
   "name": "atlas",
   "display_name": "Atlas",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Mapa del código de tus repos, siempre al día",
-  "author": { "name": "Marcos González", "url": "https://github.com/macogonza24-cloud" },
+  "author": {
+    "name": "Marcos González",
+    "url": "https://github.com/macogonza24-cloud"
+  },
   "license": "MIT",
-  "server": { "type": "node", "entry_point": "server.js", "mcp_config": { "command": "node", "args": ["${__dirname}/server.js"], "env": { "ATLAS_CARPETAS": "${user_config.carpeta}" } } },
-  "user_config": { "carpeta": { "type": "directory", "title": "Carpeta de tus repos", "description": "La carpeta que contiene tus proyectos. Así podés nombrarlos en el chat sin escribir la ruta.", "required": true } },
+  "server": {
+    "type": "node",
+    "entry_point": "server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.js"
+      ]
+    }
+  },
   "tools": [
-    { "name": "buscar", "description": "Busca código por nombre, idea o texto" },
-    { "name": "ver", "description": "Ficha de un archivo, función, tabla, ruta o modelo" },
-    { "name": "impacto", "description": "Qué se ve afectado por un cambio" },
-    { "name": "panorama", "description": "Vista general del repo" },
-    { "name": "habilidad", "description": "Trae una skill apagada cuando hace falta" }
+    {
+      "name": "buscar",
+      "description": "Busca código por nombre, idea o texto"
+    },
+    {
+      "name": "ver",
+      "description": "Ficha de un archivo, función, tabla, ruta o modelo"
+    },
+    {
+      "name": "impacto",
+      "description": "Qué se ve afectado por un cambio"
+    },
+    {
+      "name": "panorama",
+      "description": "Vista general del repo"
+    },
+    {
+      "name": "habilidad",
+      "description": "Trae una skill apagada cuando hace falta"
+    }
   ],
-  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "node": ">=20" } }
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20"
+    }
+  }
 }

@@ -1,4 +1,7 @@
 'use strict';
+const creadas = [], { mkdtempSync: crear } = require('fs'); require('fs').mkdtempSync = (...a) => { const d = crear(...a); creadas.push(d); return d; };
+process.on('exit', () => { for (const d of creadas) for (const x of [d, d + '-wt']) try { require('fs').rmSync(x, { recursive: true, force: true }); } catch {} });
+process.env.ATLAS_SOLO_CARPETAS = '1'; // que las pruebas no miren las carpetas del usuario
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path'); const { execFileSync, spawn, spawnSync } = require('child_process');
 const { Indice } = require('../lib/indice'), { Grafo } = require('../lib/grafo'), { Vista } = require('../lib/vista'); const AQUI = path.join(__dirname, '..');
 function repo(arch) { const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-'))); execFileSync('git', ['init', '-q', d]); for (const [f, t] of Object.entries(arch)) pon(d, f, t); return d; }
@@ -64,4 +67,8 @@ test('alias #, imports de package.json y exportaciones desarmadas', async () => 
 test('carpeta sin Git, por nombre', async () => {
   const { ubicarRepo, abrir } = require('../lib/atlas'), t = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sg-'))); pon(t, 'Mi Proyecto/a.js', 'export function hola() {}\n'); process.env.ATLAS_CARPETAS = t;
   const d = ubicarRepo('mi proyecto', path.parse(t).root); assert.equal(d, path.join(t, 'Mi Proyecto')); const { V } = await abrir(d); assert.match(V.ver('hola'), /a\.js:1/);
+});
+test('encuentra proyectos solo, también un nivel más adentro', () => {
+  const { repos, ubicarRepo } = require('../lib/atlas'), t = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'au-'))); pon(t, 'Trabajo/tienda-web/package.json', '{}'); pon(t, 'Fotos/a.txt', ''); process.env.ATLAS_CARPETAS = t;
+  assert.equal(ubicarRepo('tienda', path.parse(t).root), path.join(t, 'Trabajo', 'tienda-web')); assert.ok(!repos().filter((r) => r.g).some((r) => r.n === 'Fotos'));
 });
