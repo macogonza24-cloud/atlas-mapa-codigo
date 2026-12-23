@@ -1,0 +1,4 @@
+node_modules/
+*.tmp
+*.mcpb
+.DS_Store

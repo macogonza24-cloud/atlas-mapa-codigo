@@ -1,0 +1,20 @@
+{
+  "name": "atlas",
+  "version": "1.2.0",
+  "description": "Mapa del código siempre actualizado para Claude Code: ubica, explica e informa el impacto de los cambios con pocos tokens.",
+  "author": {
+    "name": "Marcos González",
+    "url": "https://github.com/macogonza24-cloud"
+  },
+  "homepage": "https://github.com/macogonza24-cloud/atlas-mapa-codigo",
+  "repository": "https://github.com/macogonza24-cloud/atlas-mapa-codigo",
+  "license": "MIT",
+  "mcpServers": {
+    "mapa": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server.js"
+      ]
+    }
+  }
+}

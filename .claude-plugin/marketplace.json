@@ -1,0 +1,14 @@
+{
+  "name": "atlas",
+  "description": "Atlas: mapa del código para Claude Code",
+  "owner": {
+    "name": "Marcos González"
+  },
+  "plugins": [
+    {
+      "name": "atlas",
+      "source": "./",
+      "description": "Mapa del código siempre actualizado"
+    }
+  ]
+}

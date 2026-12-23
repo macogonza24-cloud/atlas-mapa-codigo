@@ -1,0 +1,5 @@
+import {spawnSync} from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
+const run=(a,i)=>spawnSync('claude',a,{input:i,encoding:'utf8',shell:process.platform==='win32',maxBuffer:1<<28,timeout:150000});
+const P=JSON.parse(run(['plugin','list','--json']).stdout); const modelo=process.argv[2]||'sonnet';
+const f=path.join(os.tmpdir(),'sel-off.json'); fs.writeFileSync(f,JSON.stringify({enabledPlugins:Object.fromEntries(P.filter(p=>!/^atlas@/.test(p.id)).map(p=>[p.id,false]))}));
+for(const [n,x] of [['configuración actual',[]],['solo atlas',['--settings',f]]]){const r=run(['-p','--model',modelo,'--output-format','stream-json','--verbose','--max-turns','1',...x],'/context');for(const l of r.stdout.split('\n')){let j;try{j=JSON.parse(l)}catch{continue} if(j.type==='system'&&j.subtype==='init')console.log('==',n,j.model,'tools',j.tools.length,'skills',(j.skills||[]).length,'agentes',(j.agents||[]).length,'mcp',(j.mcp_servers||[]).length); if(j.type==='result')console.log(String(j.result).slice(0,2600),'\nusd',j.total_cost_usd)} if(r.stderr)console.log('err',r.stderr.slice(0,300))}

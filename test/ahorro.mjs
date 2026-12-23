@@ -1,0 +1,16 @@
+// Lee registros stream-json de sesiones reales y calcula cuánto contexto se fue en leer/buscar código. Solo números.
+import fs from 'fs'; import path from 'path'; import readline from 'readline';
+const COD = /\.(tsx?|jsx?|mjs|cjs|php|py|html|sql|xml)$/i, tk = (n) => n / 4, tot = { ses: 0, turnos: 0, unid: 0, usd: 0, gt: 0 }; const cat = {}; const suma = (k, t, u) => { const c = (cat[k] ||= { n: 0, t: 0, u: 0 }); c.n++; c.t += t; c.u += u; };
+for (const f of process.argv.slice(2)) {
+  const hilos = new Map(), uso = new Map(), usos = new Map(), edit = new Set(); let res = [], ult = null, ini = false;
+  for await (const l of readline.createInterface({ input: fs.createReadStream(f) })) { let j; try { j = JSON.parse(l); } catch { continue; } const h = j.parent_tool_use_id || '-';
+    if (j.type === 'assistant') { ini = true; const m = j.message; if (!uso.has(m.id)) hilos.set(h, (hilos.get(h) || 0) + 1); if (m.usage) uso.set(m.id, m.usage); for (const c of m.content || []) if (c.type === 'tool_use') { usos.set(c.id, c); if (/Edit|Write/.test(c.name) && c.input.file_path) edit.add(c.input.file_path.toLowerCase()); } }
+    else if (j.type === 'user') { for (const c of Array.isArray(j.message?.content) ? j.message.content : []) if (c.type === 'tool_result') { const s = typeof c.content === 'string' ? c.content.length : (c.content || []).reduce((a, x) => a + (x.text?.length || 0), 0); res.push({ id: c.tool_use_id, s, h, en: hilos.get(h) || 0 }); } }
+    else if (j.type === 'result') ult = j; }
+  if (!ini) continue; tot.ses++; tot.usd += ult?.total_cost_usd || 0;
+  for (const u of uso.values()) { tot.turnos++; tot.unid += (u.input_tokens || 0) + 1.25 * (u.cache_creation_input_tokens || 0) + 0.1 * (u.cache_read_input_tokens || 0) + 5 * (u.output_tokens || 0); tot.gt += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.output_tokens || 0); }
+  for (const r of res) { const c = usos.get(r.id); if (!c) continue; const i = c.input || {}, t = tk(r.s), u = t * (1.25 + 0.1 * Math.max(0, (hilos.get(r.h) || 0) - r.en - 1)); let k = 'otras herramientas';
+    if (c.name === 'Read') k = !COD.test(i.file_path || '') ? 'leer docs y otros' : edit.has((i.file_path || '').toLowerCase()) ? 'leer código que después editó' : t < 700 ? 'leer código corto' : 'leer código largo que NO editó'; else if (/Grep|Glob/.test(c.name) || (/Bash|PowerShell/.test(c.name) && /(^|[;&|]\s*|\s)(grep|rg|git grep|findstr|Select-String|find)\s/i.test(i.command || ''))) k = 'buscar (grep/glob)'; else if (/Bash|PowerShell/.test(c.name) && /(^|[;&|]\s*)(cat|head|tail|sed -n|Get-Content)\s/i.test(i.command || '')) k = COD.test((i.command || '').split(/[\s'"]+/).find((x) => COD.test(x)) || '') ? 'cat/sed de código' : 'cat/sed de otros'; suma(k, t, u); }
+}
+console.log('sesiones', tot.ses, 'turnos', tot.turnos, 'tokens totales (M)', (tot.gt / 1e6).toFixed(1), 'equivalentes a entrada (M)', (tot.unid / 1e6).toFixed(2), 'USD', tot.usd.toFixed(1));
+for (const [k, c] of Object.entries(cat).sort((a, b) => b[1].u - a[1].u)) console.log(k.padEnd(34), String(c.n).padStart(6), 'veces', String(Math.round(c.t / 1000)).padStart(6), 'k tokens', (c.u / tot.unid * 100).toFixed(1).padStart(5) + '% del gasto');
